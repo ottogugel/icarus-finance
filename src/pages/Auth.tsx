@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { DollarSign, LockKeyhole } from "lucide-react";
 import Login from "@/assets/lottie/login.json";
-import Lottie from "lottie-react";
+import { useLottie } from "lottie-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
@@ -13,6 +13,7 @@ export default function Auth() {
   const navigate = useNavigate();
 
   const [isLoading, setIsLoading] = useState(false);
+  const { View: loginAnimation } = useLottie({ animationData: Login, loop: true });
 
   // Check if user is already logged in
   useEffect(() => {
@@ -112,11 +113,7 @@ export default function Auth() {
 
         {/* Container que centraliza + define limite de tamanho */}
         <div className="relative z-10 flex items-center justify-center">
-          <Lottie
-            animationData={Login}
-            loop={true}
-            className="h-[min(52vw,520px)] w-[min(52vw,520px)]"
-          />
+          <div className="h-[min(52vw,520px)] w-[min(52vw,520px)]">{loginAnimation}</div>
         </div>
       </div>
 

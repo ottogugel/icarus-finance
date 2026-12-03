@@ -4,3 +4,4 @@
 - Sidebar navigation uses the shared Sidebar primitives and sidebar theme tokens, with wallet grouping kept in AppSidebar; this preserves collapse and mobile navigation without changing routes.
 - Monthly income forecasts are separate from actual transactions, with salary stored per user/month and meal allowance derived from a national holiday calendar; this prevents forecasts from changing bank balances.
 - Future income reads use keyed React Query caches, immediate mutation updates and scoped INSERT/UPDATE realtime subscriptions; this keeps monthly navigation and saved values synchronized without polling.
+- Supabase availability checks run in an external daily GitHub Actions workflow using only the public availability RPC and anon key; external execution survives database inactivity, but it is not a guarantee against provider pausing.

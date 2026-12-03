@@ -1,0 +1,1 @@
+REVOKE ALL ON TABLE public.future_incomes FROM anon, PUBLIC;
