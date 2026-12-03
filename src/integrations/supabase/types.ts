@@ -25,6 +25,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           color?: string
           created_at?: string
@@ -56,6 +57,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           icon?: string | null
@@ -93,6 +95,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           credit_card_id: string
@@ -143,6 +146,7 @@ export type Database = {
           installments: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           bill_id: string
@@ -196,6 +200,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           card_limit?: number
           closing_day?: number
@@ -238,6 +243,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -285,6 +291,7 @@ export type Database = {
           target_amount: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -325,6 +332,7 @@ export type Database = {
           name: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -353,6 +361,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           bank_id?: string | null
