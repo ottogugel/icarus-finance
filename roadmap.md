@@ -1,5 +1,10 @@
 # Roadmap
 
+- [ ] Criar lançamentos futuros com salário variável por mês.
+- [ ] Calcular vale-refeição de R$ 26,50 por dia útil, apenas com feriados nacionais.
+- [ ] Preparar consulta diária externa ao Supabase e verificar suas limitações.
+- [ ] Testar cálculos e verificar a nova tela.
+
 - [x] Redesenhar o login com a direção Premium Fintech Glass.
 - [x] Adaptar cabeçalho, menu e janelas para celular.
 - [x] Adaptar títulos, ações, filtros, cartões, gráficos e paginação.
