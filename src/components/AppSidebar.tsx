@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { LayoutDashboard, Receipt, Tag, Target, Building2, Settings, CreditCard, Wallet, ChevronDown, ChevronUp, ArrowUpRight, X, LogOut } from "lucide-react";
+import { LayoutDashboard, Receipt, CalendarDays, Tag, Target, Building2, Settings, CreditCard, Wallet, ChevronDown, ChevronUp, ArrowUpRight, X, LogOut } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
 import { useProfile } from "@/hooks/useProfile";
@@ -29,6 +29,7 @@ import {
 const mainItems = [
   { title: "Dashboard", url: "/", icon: LayoutDashboard },
   { title: "Transações", url: "/transactions", icon: Receipt },
+  { title: "Lançamentos futuros", url: "/future-incomes", icon: CalendarDays },
 ];
 const walletItems = [
   { title: "Bancos", url: "/banks", icon: Building2 },

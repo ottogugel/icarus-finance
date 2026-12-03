@@ -16,6 +16,7 @@ import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
 import Layout from "./Layout";
 import Auth from "./pages/Auth";
+import FutureIncomes from "./pages/FutureIncomes";
 
 const queryClient = new QueryClient();
 
@@ -30,6 +31,7 @@ const App = () => (
           <Route element={<Layout />}>
             <Route path="/" element={<Index />} />
             <Route path="/transactions" element={<Transactions />} />
+            <Route path="/future-incomes" element={<FutureIncomes />} />
             <Route path="/banks" element={<Banks />} />
             <Route path="/credit-cards" element={<CreditCards />} />
             <Route path="/credit-cards/:id" element={<CreditCardDetail />} />
