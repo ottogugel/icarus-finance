@@ -8,8 +8,16 @@ describe('Vale-refeição e salário', () => {
   test('19 dias a R$ 26,50 totalizam R$ 503,50', () => {
     expect(mealAllowanceForDays(19)).toBe(503.5);
   });
-  test('dezembro de 2024 tem 21 dias úteis excluindo o Natal', () => {
+  test('dezembro de 2024 mantém 21 dias úteis pois 8 de dezembro é domingo', () => {
     expect(getMonthlyProjection('2024-12').eligibleDays).toBe(21);
+  });
+  test('dezembro inclui Imaculada Conceição em 08/12 e Natal em 25/12', () => {
+    const projection = getMonthlyProjection('2026-12');
+    expect(projection.holidays.map((holiday) => holiday.date)).toEqual(['2026-12-08', '2026-12-25']);
+    expect(projection.holidays.find((holiday) => holiday.date === '2026-12-08')?.scope).toBe('local');
+    expect(projection.holidayWeekdays).toBe(2);
+    expect(projection.eligibleDays).toBe(21);
+    expect(projection.mealAllowance).toBe(556.5);
   });
   test('novembro de 2024 tem 19 dias úteis com feriados nacionais', () => {
     expect(getMonthlyProjection('2024-11').eligibleDays).toBe(19);

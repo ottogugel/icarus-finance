@@ -103,13 +103,13 @@ export default function FutureIncomes() {
         </div>
 
         <section className="mt-8">
-          <h2 className="mb-4 text-lg font-semibold">Feriados nacionais do mês</h2>
-          {projection.holidays.length === 0 ? <p className="text-sm text-muted-foreground">Nenhum feriado nacional neste mês.</p> : <ul className="divide-y">
+          <h2 className="mb-4 text-lg font-semibold">Feriados considerados no mês</h2>
+          {projection.holidays.length === 0 ? <p className="text-sm text-muted-foreground">Nenhum feriado considerado neste mês.</p> : <ul className="divide-y">
             {projection.holidays.map((holiday) => {
               const day = Number(holiday.date.slice(8, 10));
               const date = new Date(year, monthNumber - 1, day);
               const weekend = date.getDay() === 0 || date.getDay() === 6;
-              return <li key={holiday.date} className="flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between"><div className="flex items-center gap-4"><span className="shrink-0 text-sm font-medium text-muted-foreground">{format(date, 'dd/MM')}</span><span className="min-w-0 text-sm font-medium">{holiday.name}</span></div><Badge variant="outline" className="w-fit shrink-0">{weekend ? 'Fim de semana' : 'Descontado'}</Badge></li>;
+              return <li key={holiday.date} className="flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between"><div className="flex items-center gap-4"><span className="shrink-0 text-sm font-medium text-muted-foreground">{format(date, 'dd/MM')}</span><span className="min-w-0 text-sm font-medium">{holiday.name}{holiday.scope === 'local' && <span className="block text-xs text-muted-foreground">Feriado local</span>}</span></div><Badge variant="outline" className="w-fit shrink-0">{weekend ? 'Fim de semana' : 'Descontado'}</Badge></li>;
             })}
           </ul>}
         </section>

@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Incluir Imaculada Conceição no cálculo de dezembro e testar o desconto sem duplicar fins de semana (8 testes passaram; conferência da tela com conta indisponível).
+
 - [ ] Criar lançamentos futuros com salário variável por mês.
 - [ ] Calcular vale-refeição de R$ 26,50 por dia útil, apenas com feriados nacionais.
 - [ ] Preparar consulta diária externa ao Supabase e verificar suas limitações.

@@ -17,8 +17,14 @@ export function getMonthlyProjection(referenceMonth: string) {
   const [year, month] = referenceMonth.split('-').map(Number);
   const holidays = brazilianHolidays.getHolidays(year)
     .filter((holiday) => holiday.type === 'public' && holiday.date.startsWith(referenceMonth))
-    .map((holiday) => ({ date: holiday.date.slice(0, 10), name: holiday.name }));
-  const holidayDates = new Set(holidays.map((holiday) => holiday.date));
+    .map((holiday) => ({ date: holiday.date.slice(0, 10), name: holiday.name, scope: 'national' as const }));
+  // Include the user's local holiday without classifying it as a national holiday.
+  const includedHolidays: { date: string; name: string; scope: 'national' | 'local' }[] = [...holidays];
+  if (month === 12 && !includedHolidays.some((holiday) => holiday.date === `${year}-12-08`)) {
+    includedHolidays.push({ date: `${year}-12-08`, name: 'Imaculada Conceição', scope: 'local' });
+  }
+  includedHolidays.sort((a, b) => a.date.localeCompare(b.date));
+  const holidayDates = new Set(includedHolidays.map((holiday) => holiday.date));
   const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
   let weekdays = 0;
   let holidayWeekdays = 0;
@@ -29,7 +35,7 @@ export function getMonthlyProjection(referenceMonth: string) {
     if (holidayDates.has(`${referenceMonth}-${String(day).padStart(2, '0')}`)) holidayWeekdays++;
   }
   const eligibleDays = weekdays - holidayWeekdays;
-  return { weekdays, holidayWeekdays, eligibleDays, holidays, mealAllowance: mealAllowanceForDays(eligibleDays) };
+  return { weekdays, holidayWeekdays, eligibleDays, holidays: includedHolidays, mealAllowance: mealAllowanceForDays(eligibleDays) };
 }
 
 export function parseSalary(value: string): number | null {
