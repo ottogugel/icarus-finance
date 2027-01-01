@@ -10,17 +10,19 @@ interface GoalsListProps {
   goals: Goal[];
   onAddGoal: (name: string, targetAmount: number, description?: string) => void;
   onDeleteGoal: (id: string) => void;
+  onDepositsChange: () => Promise<void>;
 }
 
-export function GoalsList({ goals, onAddGoal, onDeleteGoal }: GoalsListProps) {
-  const [selectedGoal, setSelectedGoal] = useState<Goal | null>(null);
+export function GoalsList({ goals, onAddGoal, onDeleteGoal, onDepositsChange }: GoalsListProps) {
+  const [selectedGoalId, setSelectedGoalId] = useState<string | null>(null);
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const selectedGoal = goals.find((goal) => goal.id === selectedGoalId) ?? null;
 
   const activeGoals = goals.filter((g) => g.status === 'active');
   const completedGoals = goals.filter((g) => g.status === 'completed');
 
   const handleViewDetails = (goal: Goal) => {
-    setSelectedGoal(goal);
+    setSelectedGoalId(goal.id);
     setDetailsOpen(true);
   };
 
@@ -91,6 +93,7 @@ export function GoalsList({ goals, onAddGoal, onDeleteGoal }: GoalsListProps) {
         goal={selectedGoal}
         open={detailsOpen}
         onOpenChange={setDetailsOpen}
+        onDepositsChange={onDepositsChange}
       />
     </div>
   );

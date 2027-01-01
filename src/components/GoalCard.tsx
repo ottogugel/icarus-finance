@@ -29,6 +29,7 @@ export function GoalCard({ goal, onDelete, onViewDetails }: GoalCardProps) {
               variant="ghost"
               size="icon"
               onClick={() => onViewDetails(goal)}
+              aria-label={`Ver detalhes da meta ${goal.name}`}
               className="h-8 w-8"
             >
               <Eye className="h-4 w-4" />

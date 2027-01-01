@@ -3,7 +3,7 @@ import { GoalsList } from '@/components/GoalsList';
 import { Target } from 'lucide-react';
 
 export default function Goals() {
-  const { goals, addGoal, deleteGoal, loading } = useSupabaseGoals();
+  const { goals, addGoal, deleteGoal, loading, refetch } = useSupabaseGoals();
 
   if (loading) {
     return (
@@ -30,6 +30,7 @@ export default function Goals() {
           goals={goals}
           onAddGoal={addGoal}
           onDeleteGoal={deleteGoal}
+          onDepositsChange={refetch}
         />
       </div>
     </div>

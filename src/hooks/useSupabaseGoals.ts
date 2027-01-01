@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
 import { toast } from 'sonner';
@@ -38,7 +38,7 @@ export function useSupabaseGoals() {
     fetchGoals();
 
     const channel = supabase
-      .channel('goals-changes')
+      .channel(`goals-changes-${user.id}-${crypto.randomUUID()}`)
       .on(
         'postgres_changes',
         {
@@ -108,6 +108,7 @@ export function useSupabaseGoals() {
       return;
     }
 
+    await fetchGoals();
     toast.success('Meta criada!');
   };
 
@@ -126,6 +127,7 @@ export function useSupabaseGoals() {
       return;
     }
 
+    await fetchGoals();
     toast.success('Meta deletada!');
   };
 
@@ -148,6 +150,7 @@ export function useSupabaseGoals() {
       return;
     }
 
+    await fetchGoals();
     toast.success('Meta atualizada!');
   };
 
@@ -161,10 +164,12 @@ export function useSupabaseGoals() {
   };
 }
 
-export function useGoalDeposits(goalId: string | null) {
+export function useGoalDeposits(goalId: string | null, onDepositsChange?: () => Promise<void>) {
   const { user } = useAuth();
   const [deposits, setDeposits] = useState<GoalDeposit[]>([]);
   const [loading, setLoading] = useState(true);
+  const onChangeRef = useRef(onDepositsChange);
+  onChangeRef.current = onDepositsChange;
 
   useEffect(() => {
     if (!user || !goalId) {
@@ -173,10 +178,12 @@ export function useGoalDeposits(goalId: string | null) {
       return;
     }
 
+    setDeposits([]);
+    setLoading(true);
     fetchDeposits();
 
     const channel = supabase
-      .channel(`deposits-${goalId}`)
+      .channel(`deposits-${goalId}-${crypto.randomUUID()}`)
       .on(
         'postgres_changes',
         {
@@ -187,6 +194,7 @@ export function useGoalDeposits(goalId: string | null) {
         },
         () => {
           fetchDeposits();
+          void onChangeRef.current?.();
         }
       )
       .subscribe();
@@ -228,7 +236,7 @@ export function useGoalDeposits(goalId: string | null) {
   const addDeposit = async (amount: number, description?: string, date?: Date) => {
     if (!user || !goalId) {
       toast.error('Erro ao adicionar depósito');
-      return;
+      return false;
     }
 
     const { error } = await supabase.from('goal_deposits').insert({
@@ -242,10 +250,12 @@ export function useGoalDeposits(goalId: string | null) {
     if (error) {
       toast.error('Erro ao adicionar depósito');
       console.error(error);
-      return;
+      return false;
     }
 
+    await Promise.all([fetchDeposits(), onChangeRef.current?.()]);
     toast.success('Depósito adicionado!');
+    return true;
   };
 
   const deleteDeposit = async (depositId: string) => {
@@ -263,6 +273,7 @@ export function useGoalDeposits(goalId: string | null) {
       return;
     }
 
+    await Promise.all([fetchDeposits(), onChangeRef.current?.()]);
     toast.success('Depósito removido!');
   };
 

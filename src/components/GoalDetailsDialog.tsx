@@ -24,14 +24,16 @@ interface GoalDetailsDialogProps {
   goal: Goal | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  onDepositsChange: () => Promise<void>;
 }
 
-export function GoalDetailsDialog({ goal, open, onOpenChange }: GoalDetailsDialogProps) {
+export function GoalDetailsDialog({ goal, open, onOpenChange, onDepositsChange }: GoalDetailsDialogProps) {
   const [amount, setAmount] = useState('');
   const [description, setDescription] = useState('');
   const [date, setDate] = useState<Date>(new Date());
+  const [saving, setSaving] = useState(false);
   
-  const { deposits, addDeposit, deleteDeposit, loading } = useGoalDeposits(goal?.id || null);
+  const { deposits, addDeposit, deleteDeposit, loading } = useGoalDeposits(goal?.id || null, onDepositsChange);
 
   if (!goal) return null;
 
@@ -40,11 +42,18 @@ export function GoalDetailsDialog({ goal, open, onOpenChange }: GoalDetailsDialo
 
   const handleAddDeposit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (amount && Number(amount) > 0) {
-      await addDeposit(Number(amount), description.trim() || undefined, date);
-      setAmount('');
-      setDescription('');
-      setDate(new Date());
+    if (!saving && amount && Number(amount) > 0) {
+      setSaving(true);
+      try {
+        const saved = await addDeposit(Number(amount), description.trim() || undefined, date);
+        if (saved) {
+          setAmount('');
+          setDescription('');
+          setDate(new Date());
+        }
+      } finally {
+        setSaving(false);
+      }
     }
   };
 
@@ -142,7 +151,7 @@ export function GoalDetailsDialog({ goal, open, onOpenChange }: GoalDetailsDialo
                     placeholder="Ex: Primeira parcela"
                   />
                 </div>
-                <Button type="submit" size="sm" className="w-full">
+                <Button type="submit" size="sm" className="w-full" disabled={saving}>
                   <Plus className="mr-2 h-4 w-4" />
                   Adicionar Depósito
                 </Button>
@@ -208,6 +217,7 @@ function DepositItem({ deposit, onDelete, isCompleted }: DepositItemProps) {
           variant="ghost"
           size="icon"
           onClick={() => onDelete(deposit.id)}
+          aria-label={`Excluir depósito ${deposit.description || formatCurrency(deposit.amount)}`}
           className="h-8 w-8 text-destructive hover:text-destructive"
         >
           <Trash2 className="h-4 w-4" />

@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Atualizar histórico, progresso e lista de metas após adicionar ou excluir depósitos, sem F5; verificar com dados de teste.
+
 - [x] Incluir Imaculada Conceição no cálculo de dezembro e testar o desconto sem duplicar fins de semana (8 testes passaram; conferência da tela com conta indisponível).
 
 - [ ] Criar lançamentos futuros com salário variável por mês.
